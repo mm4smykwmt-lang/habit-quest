@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = ''; // Supabase Project URL を設定
-const SUPABASE_ANON_KEY = ''; // Supabase anon/public key を設定
+const SUPABASE_URL = 'https://fyueemuwnqzuwdmauakh.supabase.co/rest/v1/'; // Supabase Project URL を設定
+const SUPABASE_ANON_KEY = 'sb_publishable_hD0OFDhtGj1B3bAFIrVHvg_Vero3y8A'; // Supabase anon/public key を設定
 const hasCloudConfig = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const supabase = hasCloudConfig ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = (id) => document.getElementById(id);
