@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e1b" />
+  <meta name="description" content="Habit Quest — 自分自身を育成する習慣管理RPG" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Habit Quest — Life Management RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="crest">♜</div><div><div class="brand-name">HABIT QUEST</div><small>LIFE MANAGEMENT RPG</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">⌂ <span>ホーム</span></button>
+        <button class="nav-item" data-page="quests">⚑ <span>クエスト</span></button>
+        <button class="nav-item" data-page="stats">▥ <span>ステータス</span></button>
+        <button class="nav-item" data-page="records">♜ <span>実績・記録</span></button>
+        <button class="nav-item" data-page="goals">✧ <span>目標ロードマップ</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>設定</span></button>
+      </nav>
+      <div class="sidebar-quote">DISCIPLINE<br>CREATES<br><em>FREEDOM.</em></div>
+      <div class="sync-indicator"><i id="syncDot"></i><span id="syncText">ローカルモード</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel">YOUR DAILY JOURNEY</div><h1 id="pageTitle">ホーム</h1></div>
+        <div class="top-actions"><div class="date-chip" id="dateText"></div><button class="avatar" id="accountButton" title="アカウント">♙</button></div>
+      </header>
+
+      <section id="page-home" class="page active">
+        <div class="hero-grid">
+          <article class="panel player-card">
+            <div class="panel-kicker">PLAYER PROFILE</div>
+            <div class="player-row"><div class="player-emblem">♛</div><div class="player-info"><h2 id="playerName">Adventurer</h2><div class="level-line"><b id="levelText">LEVEL 1</b><span id="xpText">0 / 100 EXP</span></div></div></div>
+            <div class="progress-track"><div id="xpBar" class="progress-fill gold" style="width:0%"></div></div>
+            <div class="rank-row"><span id="rankText">NOVICE</span><span id="totalXpText">TOTAL EXP 0</span></div>
+          </article>
+          <article class="panel achievement-card"><div class="panel-kicker">TODAY'S ACHIEVEMENT</div><div class="achievement-number" id="completionPercent">0<span>%</span></div><div class="achievement-caption">DAILY QUEST PROGRESS</div><div class="progress-track"><div id="dailyBar" class="progress-fill gold" style="width:0%"></div></div><div class="achievement-foot"><span id="completedCount">0 / 0 達成</span><span id="remainingCount">残り 0</span></div></article>
+        </div>
+        <div class="section-heading"><div><div class="panel-kicker">YOUR MISSION</div><h2>本日のクエスト</h2></div><button class="text-button" data-goto="quests">すべて見る →</button></div>
+        <div class="content-grid">
+          <article class="panel quest-panel"><div class="panel-head"><h3>Daily Quest</h3><span class="gold-text" id="questDate"></span></div><div id="homeQuestList" class="quest-list"></div><button class="add-quest-inline" data-goto="quests">＋ クエストを管理する</button></article>
+          <div class="right-stack">
+            <article class="panel stats-mini"><div class="panel-head"><h3>Player Attributes</h3><button class="text-button" data-goto="stats">詳細 →</button></div><div id="miniStats"></div></article>
+            <article class="panel streak-card"><div class="panel-kicker">CURRENT STREAK</div><div class="streak-number">🔥 <span id="streakValue">0</span> <small>日</small></div><div class="muted" id="bestStreakText">自己ベスト 0日</div></article>
+          </div>
+        </div>
+        <div class="section-heading"><div><div class="panel-kicker">LONG-TERM PROGRESS</div><h2>今月のミッション</h2></div><button class="text-button" data-goto="goals">目標を見る →</button></div>
+        <article class="panel monthly-panel" id="monthlyMissions"></article>
+      </section>
+
+      <section id="page-quests" class="page">
+        <div class="section-heading"><div><div class="panel-kicker">DAILY / WEEKLY QUESTS</div><h2>クエスト管理</h2><p class="muted">毎日の小さな達成を、経験値に変える。</p></div><button class="gold-button" id="addQuestButton">＋ クエスト追加</button></div>
+        <article class="panel"><div class="filter-row"><button class="filter active" data-filter="all">すべて</button><button class="filter" data-filter="生活">生活</button><button class="filter" data-filter="健康">健康</button><button class="filter" data-filter="勉強">勉強</button><button class="filter" data-filter="デジタル">デジタル</button><button class="filter" data-filter="その他">その他</button></div><div id="fullQuestList" class="quest-list full"></div></article>
+      </section>
+
+      <section id="page-stats" class="page">
+        <div class="section-heading"><div><div class="panel-kicker">CHARACTER DEVELOPMENT</div><h2>ステータス</h2><p class="muted">日々の行動から、自分の能力を育てよう。</p></div></div>
+        <div class="stat-cards" id="statCards"></div>
+        <article class="panel"><div class="panel-head"><h3>週間達成率</h3><span class="muted">直近7日間</span></div><div class="week-chart" id="weekChart"></div></article>
+      </section>
+
+      <section id="page-records" class="page">
+        <div class="section-heading"><div><div class="panel-kicker">ACHIEVEMENTS & HISTORY</div><h2>実績・記録</h2></div></div>
+        <div class="record-summary" id="recordSummary"></div>
+        <article class="panel"><div class="panel-head"><h3>Achievement Badges</h3></div><div class="badge-grid" id="badgeGrid"></div></article>
+        <article class="panel history-panel"><div class="panel-head"><h3>達成履歴</h3></div><div id="historyList"></div></article>
+      </section>
+
+      <section id="page-goals" class="page">
+        <div class="section-heading"><div><div class="panel-kicker">YOUR DESTINATION</div><h2>目標ロードマップ</h2><p class="muted">遠い目標を、今日の行動に分解する。</p></div><button class="gold-button" id="addGoalButton">＋ 目標追加</button></div>
+        <div id="goalList" class="goal-list"></div>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-heading"><div><div class="panel-kicker">PREFERENCES & ACCOUNT</div><h2>設定</h2></div></div>
+        <article class="panel settings-panel"><h3>プレイヤー設定</h3><label>プレイヤー名<input id="nameInput" maxlength="24" placeholder="名前を入力"></label><button class="gold-button" id="saveName">保存</button><hr><h3>クラウド同期</h3><p class="muted" id="cloudStatus">Supabaseを設定すると、複数端末でデータを同期できる。</p><button class="gold-button" id="loginButton">ログイン / アカウント作成</button><button class="subtle-button hidden" id="logoutButton">ログアウト</button><hr><h3>データ</h3><button class="subtle-button" id="exportButton">データを書き出す（JSON）</button><label class="import-label">データを読み込む<input type="file" id="importInput" accept="application/json"></label><p class="tiny muted">データの初期化は取り消せないため、書き出しを行ってから実行すること。</p><button class="danger-button" id="resetButton">すべてのデータを初期化</button></article>
+      </section>
+
+      <footer>HABIT QUEST <span>·</span> BUILD YOUR OWN LEGEND</footer>
+    </main>
+  </div>
+
+  <dialog id="questDialog" class="modal"><form id="questForm" method="dialog"><div class="modal-head"><div><div class="panel-kicker">NEW DAILY QUEST</div><h2>クエストを追加</h2></div><button type="button" class="close-button" data-close="questDialog">×</button></div><label>クエスト名<input id="questName" required maxlength="70" placeholder="例：英単語を30分勉強する"></label><div class="form-grid"><label>カテゴリ<select id="questCategory"><option>生活</option><option>健康</option><option>勉強</option><option>デジタル</option><option>その他</option></select></label><label>獲得EXP<select id="questXp"><option value="50">50 EXP</option><option value="100" selected>100 EXP</option><option value="150">150 EXP</option><option value="200">200 EXP</option><option value="300">300 EXP</option></select></label></div><label>関連ステータス<select id="questStat"><option value="focus">集中力</option><option value="intellect">知力</option><option value="health">健康</option><option value="fitness">体力</option><option value="discipline">規律</option></select></label><div class="modal-actions"><button type="button" class="subtle-button" data-close="questDialog">キャンセル</button><button class="gold-button" type="submit">追加する</button></div></form></dialog>
+  <dialog id="goalDialog" class="modal"><form id="goalForm" method="dialog"><div class="modal-head"><div><div class="panel-kicker">NEW MILESTONE</div><h2>目標を追加</h2></div><button type="button" class="close-button" data-close="goalDialog">×</button></div><label>目標名<input id="goalName" required maxlength="80" placeholder="例：英検準1級に合格する"></label><label>期限<input id="goalDate" type="date"></label><label>達成条件<input id="goalDetail" maxlength="120" placeholder="例：過去問で安定して合格点を取る"></label><div class="modal-actions"><button type="button" class="subtle-button" data-close="goalDialog">キャンセル</button><button class="gold-button" type="submit">追加する</button></div></form></dialog>
+  <dialog id="authDialog" class="modal"><form id="authForm" method="dialog"><div class="modal-head"><div><div class="panel-kicker">CLOUD ACCOUNT</div><h2>クラウド同期</h2></div><button type="button" class="close-button" data-close="authDialog">×</button></div><p class="muted">メールアドレスにログインリンクを送る。初回はアカウントが作成される。</p><label>メールアドレス<input id="authEmail" type="email" required placeholder="you@example.com"></label><div class="modal-actions"><button type="button" class="subtle-button" data-close="authDialog">キャンセル</button><button class="gold-button" type="submit">ログインリンクを送信</button></div><p class="tiny muted">クラウド同期を使うには、管理者によるSupabase設定が必要。</p></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
