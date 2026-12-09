@@ -93,6 +93,6 @@
   <dialog id="goalDialog" class="modal"><form id="goalForm" method="dialog"><div class="modal-head"><div><div class="panel-kicker">NEW MILESTONE</div><h2>目標を追加</h2></div><button type="button" class="close-button" data-close="goalDialog">×</button></div><label>目標名<input id="goalName" required maxlength="80" placeholder="例：英検準1級に合格する"></label><label>期限<input id="goalDate" type="date"></label><label>達成条件<input id="goalDetail" maxlength="120" placeholder="例：過去問で安定して合格点を取る"></label><div class="modal-actions"><button type="button" class="subtle-button" data-close="goalDialog">キャンセル</button><button class="gold-button" type="submit">追加する</button></div></form></dialog>
   <dialog id="authDialog" class="modal"><form id="authForm" method="dialog"><div class="modal-head"><div><div class="panel-kicker">CLOUD ACCOUNT</div><h2>クラウド同期</h2></div><button type="button" class="close-button" data-close="authDialog">×</button></div><p class="muted">メールアドレスにログインリンクを送る。初回はアカウントが作成される。</p><label>メールアドレス<input id="authEmail" type="email" required placeholder="you@example.com"></label><div class="modal-actions"><button type="button" class="subtle-button" data-close="authDialog">キャンセル</button><button class="gold-button" type="submit">ログインリンクを送信</button></div><p class="tiny muted">クラウド同期を使うには、管理者によるSupabase設定が必要。</p></form></dialog>
   <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app-new.js"></script>
 </body>
 </html>
